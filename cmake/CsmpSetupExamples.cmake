@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: © 2026 The openCSMP project
+# SPDX-FileCopyrightText: © 2026 The CSMP++ project
 #
 # SPDX-License-Identifier: LGPL-3.0-only
 
-# Sets up the directory in which the openCSMP examples are run (the "examples workspace").
+# Sets up the directory in which the CSMP++ examples are run (the "examples workspace").
 #
 # Run through the build target
 #     cmake --build <build dir> --target setup_examples
@@ -64,11 +64,11 @@ foreach(_file IN LISTS _files)
 endforeach()
 
 message("")
-message("openCSMP examples workspace: ${_workspace}")
+message("CSMP++ examples workspace: ${_workspace}")
 message("  inputs:  ${_destination}")
 message("           (${_copied} files copied, ${_kept} existing files left untouched)")
 message("  outputs: ${_workspace}/example_outputs/<example name>/")
 message("")
-message("Run the examples with:   openCSMP-examples --workspace \"${_workspace}\"")
+message("Run the examples with:   CSMP-examples --workspace \"${_workspace}\"")
 message("In an IDE, alternatively set the working directory to the inputs directory above.")
 message("")

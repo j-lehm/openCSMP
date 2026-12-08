@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.29)
 
 # ===============================================================================================
-#  openCSMP — Library, Examples and Tests
+#  CSMP++ — Library, Examples and Tests
 # ===============================================================================================
 #
-# SPDX-FileCopyrightText: © 2026 The openCSMP project
+# SPDX-FileCopyrightText: © 2026 The CSMP++ project
 # SPDX-License-Identifier: LGPL-3.0-only
 #
 #  Prerequisites (see README.md for the install commands per platform):
@@ -17,7 +17,7 @@ cmake_minimum_required(VERSION 3.29)
 #                            Enter Rosetta shell first
 #                            arch -x86_64 /bin/zsh
 #  Usage:
-#    cd openCSMP
+#    cd CSMP
 #    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 #    cmake --build build --parallel
 #
@@ -26,7 +26,7 @@ cmake_minimum_required(VERSION 3.29)
 #
 #  Running the examples (outside of the repository):
 #    cmake --build build --target setup_examples     # copies the inputs to CSMP_EXAMPLES_WORKSPACE
-#    build/openCSMP-examples                         # reads from / writes to that workspace
+#    build/CSMP-examples                             # reads from / writes to that workspace
 #
 #  Tests:
 #    ctest --test-dir build --output-on-failure
@@ -84,9 +84,9 @@ endif()
 # ===============================================================================================
 # Project Declaration
 # ===============================================================================================
-project(openCSMP
+project(CSMP
         VERSION     23
-        DESCRIPTION "openCSMP library"
+        DESCRIPTION "CSMP library"
         LANGUAGES   CXX
 )
 # enable testing (using Google's CTest framework)
@@ -195,7 +195,7 @@ else()
     )
     FetchContent_MakeAvailable(eigen)
 
-    # Restore BUILD_TESTING for openCSMP's own tests
+    # Restore BUILD_TESTING for CSMP's own tests
     set(BUILD_TESTING ${_saved_build_testing})
     unset(_saved_build_testing)
 
@@ -369,7 +369,7 @@ endif()
 # 7. CGNS — CFD General Notation System
 #    Linux:  sudo apt install libcgns-dev
 #    macOS:  brew install cgns
-#    Fallback: header bundled with openCSMP (no linking)
+#    Fallback: header bundled with CSMP (no linking)
 #
 #   Discovery order:
 #     7.1 find_package  (CMake config files)
@@ -447,11 +447,11 @@ if(NOT CGNS_FOUND_USABLE)
     endif()
 endif()
 
-# 7.5 Fallback — use the cgnslib.h bundled with openCSMP (no linking)
+# 7.5 Fallback — use the cgnslib.h bundled with CSMP (no linking)
 if(NOT CGNS_FOUND_USABLE)
     message(WARNING
             "CGNS library not found — using the bundled header only.\n"
-            "openCSMP itself will build, but executables that use the CGNS interface\n"
+            "CSMP itself will build, but executables that use the CGNS interface\n"
             "will fail to link with undefined cg_* symbols. To avoid this install CGNS:\n"
             "  macOS:  brew install cgns\n"
             "  Linux:  sudo apt install libcgns-dev")
@@ -639,16 +639,16 @@ list(FILTER LIBRARY_SOURCES EXCLUDE REGEX ".*[Ss][Aa][Mm][Gg].*")
 
 # Hydrothermal_system_modelling (includes + modules) — ALWAYS discovered.
 # What gets *compiled into a target* is controlled entirely by each consuming
-# target's own option (BUILD_EXAMPLES for openCSMP-examples, BUILD_TESTING for
+# target's own option (BUILD_EXAMPLES for CSMP-examples, BUILD_TESTING for
 # CVFEM_tests_main).
 #
 #   cvfe_hydrothermal             — supporting library code, folded directly into
-#                                   openCSMP itself (same treatment as the main
+#                                   CSMP itself (same treatment as the main
 #                                   source/ tree, inheriting the project's
 #                                   flat-include model).
 #   hydrothermal_system_simulator — supporting code for examples, tests and future
-#                                   simulators. NOT folded into openCSMP; consumed
-#                                   directly by openCSMP-examples and CVFEM_tests_main.
+#                                   simulators. NOT folded into CSMP; consumed
+#                                   directly by CSMP-examples and CVFEM_tests_main.
 set(CVFEM_HYDROTHERMAL_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/hydrothermal_system_modelling")
 
 file(GLOB_RECURSE CVFEM_HYDROTHERMAL_SOURCES CONFIGURE_DEPENDS
@@ -670,9 +670,9 @@ else()
 endif()
 
 # Hydrothermal-System-Simulator (HSS) sources/headers — ALWAYS discovered.
-# NOT merged into LIBRARY_SOURCES/LIBRARY_HEADERS (not folded into the openCSMP
+# NOT merged into LIBRARY_SOURCES/LIBRARY_HEADERS (not folded into the CSMP
 # library itself) — consumed directly by whichever targets need them
-# (openCSMP-examples, CVFEM_tests_main), each gated by its own option.
+# (CSMP-examples, CVFEM_tests_main), each gated by its own option.
 file(GLOB_RECURSE CVFEM_HSS_SOURCES CONFIGURE_DEPENDS
         "${CVFEM_HYDROTHERMAL_ROOT}/modules/hydrothermal_system_simulator/*.cpp"
 )
@@ -762,60 +762,60 @@ list(REMOVE_DUPLICATES ALL_SUBDIRECTORIES)
 
 
 # ===============================================================================================
-# Core Library Target: openCSMP
+# Core Library Target: CSMP
 # ===============================================================================================
-add_library(openCSMP ${LIBRARY_SOURCES})
+add_library(CSMP ${LIBRARY_SOURCES})
 
 # C++ standard applied per-target (global defaults set above are the fallback)
-target_compile_features(openCSMP PUBLIC cxx_std_23)
-set_target_properties(openCSMP PROPERTIES
+target_compile_features(CSMP PUBLIC cxx_std_23)
+set_target_properties(CSMP PROPERTIES
         CXX_STANDARD_REQUIRED ON
         CXX_EXTENSIONS        OFF
 )
 
-# Public include directories — propagated to all targets linking against openCSMP
-target_include_directories(openCSMP PUBLIC
+# Public include directories — propagated to all targets linking against CSMP
+target_include_directories(CSMP PUBLIC
         $<BUILD_INTERFACE:${ALL_SUBDIRECTORIES}>
-        $<INSTALL_INTERFACE:include/openCSMP>
+        $<INSTALL_INTERFACE:include/CSMP>
 )
 
 # Compile definitions
-target_compile_definitions(openCSMP PUBLIC
+target_compile_definitions(CSMP PUBLIC
         PYRAMID_TRIANGULAR_FACETS
 )
 
 # Core link dependencies
-target_link_libraries(openCSMP PUBLIC
+target_link_libraries(CSMP PUBLIC
         MPI::MPI_CXX
 )
 
 # plf_colony — header-only, only plf_colony.h is needed
-target_include_directories(openCSMP PUBLIC
+target_include_directories(CSMP PUBLIC
         ${plf_colony_SOURCE_DIR}
         ${rapidxml_SOURCE_DIR}
 )
 
 # Eigen — header-only; installed or downloaded, see dependency section 2
-target_include_directories(openCSMP PUBLIC
+target_include_directories(CSMP PUBLIC
         $<BUILD_INTERFACE:${CSMP_EIGEN_INCLUDE_DIR}>
 )
 message(STATUS "Eigen include path: ${CSMP_EIGEN_INCLUDE_DIR}")
 
 # IAPS H2O EOS (optional)
 if(TARGET iaps_h2o_eos)
-    target_link_libraries(openCSMP PUBLIC iaps_h2o_eos)
+    target_link_libraries(CSMP PUBLIC iaps_h2o_eos)
 endif()
 
 # CGNS — cgns_iface carries include dirs and link libraries via INTERFACE
-target_link_libraries(openCSMP PUBLIC cgns_iface)
+target_link_libraries(CSMP PUBLIC cgns_iface)
 
 # RapidXML — header-only
-target_include_directories(openCSMP PUBLIC ${rapidxml_SOURCE_DIR})
+target_include_directories(CSMP PUBLIC ${rapidxml_SOURCE_DIR})
 
 # OpenNURBS (optional)
 if(OPENNURBS_AVAILABLE)
-    target_link_libraries(openCSMP PUBLIC opennurbs)
-    target_include_directories(openCSMP PUBLIC
+    target_link_libraries(CSMP PUBLIC opennurbs)
+    target_include_directories(CSMP PUBLIC
             $<BUILD_INTERFACE:${OPENNURBS_SOURCE_DIR}>
     )
 endif()
@@ -825,9 +825,9 @@ endif()
 
 # libjpeg (optional)
 if(CSMP_WITH_IMAGE_OUTPUT)
-    target_include_directories(openCSMP PRIVATE ${JPEG_INCLUDE_DIRS})
-    target_link_libraries(openCSMP PRIVATE ${JPEG_LIBRARIES})
-    target_compile_definitions(openCSMP PRIVATE CSMP_WITH_IMAGE_OUTPUT)
+    target_include_directories(CSMP PRIVATE ${JPEG_INCLUDE_DIRS})
+    target_link_libraries(CSMP PRIVATE ${JPEG_LIBRARIES})
+    target_compile_definitions(CSMP PRIVATE CSMP_WITH_IMAGE_OUTPUT)
 endif()
 
 
@@ -902,14 +902,14 @@ if(SAMG_ENABLE)
         )
 
         # Common definitions for all SAMG builds
-        target_compile_definitions(openCSMP PUBLIC
+        target_compile_definitions(CSMP PUBLIC
                 CSMP_WITH_SAMG_SOLVER
                 SAMG_UNIX_LINUX
                 SAMG_LCASE_USCORE
         )
 
         if(SAMG_LEGACY)
-            target_compile_definitions(openCSMP PUBLIC
+            target_compile_definitions(CSMP PUBLIC
                     SAMG_MULTIPLE_INSTANCES
                     SAMG_LEGACY
             )
@@ -919,8 +919,8 @@ if(SAMG_ENABLE)
         endif()
 
         if(SAMG_SRC)
-            target_sources(openCSMP PRIVATE ${SAMG_SRC})
-            target_include_directories(openCSMP PUBLIC
+            target_sources(CSMP PRIVATE ${SAMG_SRC})
+            target_include_directories(CSMP PUBLIC
                     ${SAMG_ROOT}
                     ${CMAKE_CURRENT_SOURCE_DIR}/source/modules/integration/solver/SAMG_profiles
             )
@@ -935,7 +935,7 @@ if(SAMG_ENABLE)
             list(APPEND _samg_link_libs ${SAMG_INTERFACE_LIB})
         endif()
         list(APPEND _samg_link_libs ${OMP_LIB})
-        target_link_libraries(openCSMP PUBLIC ${_samg_link_libs})
+        target_link_libraries(CSMP PUBLIC ${_samg_link_libs})
 	message(STATUS "SAMG library:           ${SAMG_LIB}")
         message(STATUS "SAMG interface library: ${SAMG_INTERFACE_LIB}")
         message(STATUS "OpenMP library:         ${OMP_LIB}")
@@ -956,8 +956,8 @@ endif()
 
 # PETSc (optional)
 if(CSMP_WITH_PETSC_SOLVER)
-    target_link_libraries(openCSMP PUBLIC PkgConfig::PETSC)
-    target_compile_definitions(openCSMP PUBLIC CSMP_WITH_PETSC_SOLVER)
+    target_link_libraries(CSMP PUBLIC PkgConfig::PETSC)
+    target_compile_definitions(CSMP PUBLIC CSMP_WITH_PETSC_SOLVER)
 endif()
 
 # OpenMP (optional): -DCSMP_WITH_OPENMP=ON
@@ -980,7 +980,7 @@ if(CSMP_WITH_OPENMP)
         endif()
     endif()
     find_package(OpenMP REQUIRED COMPONENTS CXX)
-    target_link_libraries(openCSMP PUBLIC OpenMP::OpenMP_CXX)
+    target_link_libraries(CSMP PUBLIC OpenMP::OpenMP_CXX)
     message(STATUS "OpenMP:                 ${OpenMP_CXX_VERSION} (${OpenMP_CXX_LIBRARIES})")
 endif()
 
@@ -1002,7 +1002,7 @@ if(CSMP_WITH_LTO)
     check_ipo_supported(RESULT IPO_SUPPORTED)
 
     if(IPO_SUPPORTED)
-        set_target_properties(openCSMP PROPERTIES
+        set_target_properties(CSMP PROPERTIES
                 INTERPROCEDURAL_OPTIMIZATION TRUE)
     endif()
 endif()
@@ -1013,7 +1013,7 @@ endif()
 #
 #   Both the examples and tests executables need the same broad set of include paths.
 #   Defined once here as a list to avoid duplication.
-#   Note: targets that link openCSMP PRIVATE already inherit its PUBLIC include dirs
+#   Note: targets that link CSMP PRIVATE already inherit its PUBLIC include dirs
 #   transitively. This list covers direct #include references in example/test sources
 #   that are not routed through the library headers.
 # ===============================================================================================
@@ -1094,7 +1094,7 @@ list(APPEND CSMP_CONSUMER_INCLUDE_DIRS ${CSMP_EIGEN_INCLUDE_DIR})
 #   Create / update it with (never overwrites files that already exist there):
 #     cmake --build <build dir> --target setup_examples
 #
-#   Default location: ~/openCSMP/examples; change with -DCSMP_EXAMPLES_WORKSPACE=/some/dir
+#   Default location: ~/CSMP/examples; change with -DCSMP_EXAMPLES_WORKSPACE=/some/dir
 #   At run time the executable uses, in this order: the option --workspace <dir>, the
 #   environment variable CSMP_EXAMPLES_DIR, the current directory if it is an
 #   example_inputs/ directory, and finally the location configured here.
@@ -1106,7 +1106,7 @@ elseif(DEFINED ENV{USERPROFILE})
 else()
     set(_csmp_home "${CMAKE_BINARY_DIR}")
 endif()
-set(CSMP_EXAMPLES_WORKSPACE "${_csmp_home}/openCSMP/examples"
+set(CSMP_EXAMPLES_WORKSPACE "${_csmp_home}/CSMP/examples"
         CACHE PATH "Directory outside of the repository in which the examples are run")
 unset(_csmp_home)
 message(STATUS "Examples workspace: ${CSMP_EXAMPLES_WORKSPACE}")
@@ -1126,7 +1126,7 @@ endif()
 
 
 # ===============================================================================================
-# Examples Executable: openCSMP-examples
+# Examples Executable: CSMP-examples
 # ===============================================================================================
 if(BUILD_EXAMPLES)
     file(GLOB_RECURSE EXAMPLES_SRC
@@ -1143,41 +1143,41 @@ if(BUILD_EXAMPLES)
     list(FILTER EXAMPLES_SRC EXCLUDE REGEX "/deprecated/")
 
     if(EXAMPLES_SRC)
-        add_executable(openCSMP-examples ${EXAMPLES_SRC})
+        add_executable(CSMP-examples ${EXAMPLES_SRC})
 
-        target_compile_features(openCSMP-examples PRIVATE cxx_std_23)
-        set_target_properties(openCSMP-examples PROPERTIES
+        target_compile_features(CSMP-examples PRIVATE cxx_std_23)
+        set_target_properties(CSMP-examples PROPERTIES
                 CXX_STANDARD_REQUIRED ON
                 CXX_EXTENSIONS        OFF
         )
 
-        target_include_directories(openCSMP-examples PRIVATE
+        target_include_directories(CSMP-examples PRIVATE
                 ${CSMP_CONSUMER_INCLUDE_DIRS}
                 "${CMAKE_CURRENT_SOURCE_DIR}"
         )
 
         if(CVFEM_HSS_SOURCES OR CVFEM_HSS_HEADERS)
-            target_include_directories(openCSMP-examples PRIVATE
+            target_include_directories(CSMP-examples PRIVATE
                     ${CVFEM_HSS_INCLUDE_DIRS}
                     "${CVFEM_HYDROTHERMAL_ROOT}/includes/hydrothermal_system_simulator"
             )
         endif()
 
         # Links against the core library (inherits all its PUBLIC dependencies)
-        target_link_libraries(openCSMP-examples PRIVATE openCSMP)
+        target_link_libraries(CSMP-examples PRIVATE CSMP)
 
         # Default examples workspace, see "Examples Workspace" below
-        target_compile_definitions(openCSMP-examples PRIVATE
+        target_compile_definitions(CSMP-examples PRIVATE
                 CSMP_EXAMPLES_WORKSPACE_DEFAULT="${CSMP_EXAMPLES_WORKSPACE}"
         )
     else()
-        message(STATUS "No example sources found — skipping openCSMP-examples")
+        message(STATUS "No example sources found — skipping CSMP-examples")
     endif()
 endif()
 
 
 # ===============================================================================================
-# Test Executable: openCSMP-tests
+# Test Executable: CSMP-tests
 #
 #   How to run:
 #     ctest                                      — run all tests
@@ -1221,20 +1221,20 @@ list(FILTER TEST_FILES EXCLUDE REGEX "/deprecated/")
 # Exclude the main entry point from the glob — it is listed explicitly below
 list(FILTER TEST_FILES EXCLUDE REGEX "unit_CTests_main\\.cpp")
 
-add_executable(openCSMP-tests
+add_executable(CSMP-tests
 "${CMAKE_CURRENT_SOURCE_DIR}/tests/unit_CTests_main.cpp"
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/Test.cpp
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/TestSuite.cpp
         ${TEST_FILES}
 )
 
-target_compile_features(openCSMP-tests PRIVATE cxx_std_23)
-set_target_properties(openCSMP-tests PROPERTIES
+target_compile_features(CSMP-tests PRIVATE cxx_std_23)
+set_target_properties(CSMP-tests PROPERTIES
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS        OFF
 )
 
-target_include_directories(openCSMP-tests PRIVATE
+target_include_directories(CSMP-tests PRIVATE
     ${CSMP_CONSUMER_INCLUDE_DIRS}
     "${CMAKE_CURRENT_SOURCE_DIR}/tests"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/unit"
@@ -1243,7 +1243,7 @@ target_include_directories(openCSMP-tests PRIVATE
 
 target_link_libraries(openCSMP-tests PRIVATE openCSMP)
 # lets tests find large inputs in the source tree instead of duplicating them in tests/dataset (e.g. NPD5.grdecl)
-target_compile_definitions(openCSMP-tests PRIVATE CSMP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+target_compile_definitions(CSMP-tests PRIVATE CSMP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 
 # -----------------------------------------------------------------------
 # Test Runtime Data
@@ -1260,7 +1260,7 @@ COMMAND ${CMAKE_COMMAND} -E copy_directory
 COMMENT "Copying test dataset from tests/dataset to ${TEST_WORKING_DIR}"
 VERBATIM
 )
-add_dependencies(openCSMP-tests copy_test_data)
+add_dependencies(CSMP-tests copy_test_data)
 
 # Also copy at configure time for IDE runs (XCode, CLion etc.)
 file(GLOB TEST_INPUT_FILES "${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset/*")
@@ -1271,12 +1271,12 @@ endif()
 # -----------------------------------------------------------------------
 # CTest Registration
 # -----------------------------------------------------------------------
-add_test(NAME Suite_Fundamentals    COMMAND openCSMP-tests --suite fundamentals)
-add_test(NAME Suite_Interdependent1 COMMAND openCSMP-tests --suite interdependent1)
-add_test(NAME Suite_Interdependent2 COMMAND openCSMP-tests --suite interdependent2)
-add_test(NAME Suite_Interfaces      COMMAND openCSMP-tests --suite interfaces)
-add_test(NAME Suite_Composite       COMMAND openCSMP-tests --suite composite)
-add_test(NAME Suite_Refactoring     COMMAND openCSMP-tests --suite refactored)
+add_test(NAME Suite_Fundamentals    COMMAND CSMP-tests --suite fundamentals)
+add_test(NAME Suite_Interdependent1 COMMAND CSMP-tests --suite interdependent1)
+add_test(NAME Suite_Interdependent2 COMMAND CSMP-tests --suite interdependent2)
+add_test(NAME Suite_Interfaces      COMMAND CSMP-tests --suite interfaces)
+add_test(NAME Suite_Composite       COMMAND CSMP-tests --suite composite)
+add_test(NAME Suite_Refactoring     COMMAND CSMP-tests --suite refactored)
 
 set(_test_environment
 "CSMP_DATA_ROOT=${CMAKE_CURRENT_SOURCE_DIR}/tests/dataset"
@@ -1359,7 +1359,7 @@ if(BUILD_CVFEM_TESTS)
             "${CMAKE_CURRENT_SOURCE_DIR}/tests/CVFEM"
     )
 
-    target_link_libraries(CVFEM_tests_main PRIVATE openCSMP)
+    target_link_libraries(CVFEM_tests_main PRIVATE CSMP)
 
     target_compile_definitions(CVFEM_tests_main PRIVATE
             CVFEM_BENCHMARK_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data-tests_CVFEM"
@@ -1375,7 +1375,7 @@ if(BUILD_CVFEM_TESTS)
 
     # -----------------------------------------------------------------------
     # CVFEM Test Runtime Data
-    #   Separate working directory from openCSMP-tests to avoid interference
+    #   Separate working directory from CSMP-tests to avoid interference
     #   with the main test suite.
     # -----------------------------------------------------------------------
     set(CVFEM_TEST_WORKING_DIR "${CMAKE_BINARY_DIR}/cvfem_tests_runtime")
@@ -1437,24 +1437,24 @@ endif() # BUILD_CVFEM_TESTS
 # ===============================================================================================
 
 # Core library
-install(TARGETS openCSMP
-        EXPORT  openCSMP-targets
+install(TARGETS CSMP
+        EXPORT  CSMP-targets
         LIBRARY DESTINATION lib
         ARCHIVE DESTINATION lib
         RUNTIME DESTINATION bin
 )
 
 # Optional executables (only installed if they were built)
-if(TARGET openCSMP-examples)
-    install(TARGETS openCSMP-examples RUNTIME DESTINATION bin)
+if(TARGET CSMP-examples)
+    install(TARGETS CSMP-examples RUNTIME DESTINATION bin)
 endif()
-if(TARGET openCSMP-tests)
-    install(TARGETS openCSMP-tests RUNTIME DESTINATION bin)
+if(TARGET CSMP-tests)
+    install(TARGETS CSMP-tests RUNTIME DESTINATION bin)
 endif()
 
 # Public headers
-install(DIRECTORY source/includes/      DESTINATION include/openCSMP)
-install(DIRECTORY non-GIT-files/        DESTINATION include/openCSMP/non-GIT-files)
+install(DIRECTORY source/includes/      DESTINATION include/CSMP)
+install(DIRECTORY non-GIT-files/        DESTINATION include/CSMP/non-GIT-files)
 
 # Example inputs — installed with the executables; to run the examples, copy them into a
 # workspace with the 'setup_examples' target (see "Examples Workspace" above)
@@ -1503,7 +1503,7 @@ endif()
 # Configuration Summary
 # ===============================================================================================
 message(STATUS "------------------------------------------------------------")
-message(STATUS "openCSMP configuration summary")
+message(STATUS "CSMP configuration summary")
 message(STATUS "------------------------------------------------------------")
 message(STATUS "  C++ standard:       ${CMAKE_CXX_STANDARD}")
 message(STATUS "  Build type:         ${CMAKE_BUILD_TYPE}")

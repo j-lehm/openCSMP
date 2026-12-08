@@ -1,12 +1,12 @@
-# openCSMP Examples
+# CSMP++ Examples
 
-The examples are the quickest way to learn openCSMP. They are compiled into one
-program, `openCSMP-examples`, which shows a menu and runs the example you select.
+The examples are the quickest way to learn CSMP++. They are compiled into one
+program, `CSMP-examples`, which shows a menu and runs the example you select.
 Every example is a short, documented C++ class in `source/` that you can read, run
 and modify.
 
 This page explains what is in this directory and how the examples work. For
-installing and building openCSMP see the
+installing and building CSMP++ see the
 [Quick Start](../README.md#quick-start) in the top-level README.
 
 ## What is in this directory
@@ -19,15 +19,15 @@ installing and building openCSMP see the
 
 ## Running the examples
 
-After building openCSMP, from the top-level `openCSMP/` directory:
+After building CSMP++, from the top-level `CSMP-pp/` directory:
 
 ```bash
 cmake --build build --target setup_examples   # once: creates the workspace
-build/openCSMP-examples                       # shows the menu of examples
+build/CSMP-examples                           # shows the menu of examples
 ```
 
 **First run `Interfaces_Example`** (in the group of software interfaces). It converts
-selected input files into the openCSMP native format, which most other examples
+selected input files into the CSMP++ native format, which most other examples
 start from. If an example reports a missing model, this step was skipped.
 
 Then work through the "CSMP for beginners" examples from top to bottom.
@@ -35,13 +35,13 @@ Then work through the "CSMP for beginners" examples from top to bottom.
 ## The workspace: where inputs are read and results are written
 
 The examples do not run inside the repository. They use a *workspace* directory,
-by default `~/openCSMP/examples`, so that results are not committed by accident
+by default `~/CSMP-pp/examples`, so that results are not committed by accident
 and survive when the build directory is deleted.
 
 ```
-~/openCSMP/examples/
+~/CSMP-pp/examples/
 ├── example_inputs/                  a copy of examples/example_inputs/
-│   ├── input_meshes/                meshes for the openCSMP interfaces
+│   ├── input_meshes/                meshes for the CSMP++ interfaces
 │   ├── variables_and_configuration_files/
 │   ├── bitmaps_and_other/
 │   ├── CVFEM_examples/
@@ -58,27 +58,27 @@ When you run an example it
 3. writes all of its results there.
 
 **Viewing results.** Open the files in `example_outputs/<example name>/` with
-[ParaView](https://www.paraview.org). `openCSMP-examples` prints the full path of
+[ParaView](https://www.paraview.org). `CSMP-examples` prints the full path of
 the workspace when it starts. A ParaView how-to is in `../doc/howto/`.
 
 **Using your own inputs.** Put your files into the matching subdirectory of
 `example_inputs/` in the workspace, not into the repository. `setup_examples`
 never overwrites files that already exist in the workspace, so your changes are
 safe when you run it again, for instance to pick up new inputs after updating
-openCSMP.
+CSMP++.
 
 **Using a different workspace.** The program looks for the workspace in this
 order:
 
-1. `build/openCSMP-examples --workspace <dir>`
+1. `build/CSMP-examples --workspace <dir>`
 2. the environment variable `CSMP_EXAMPLES_DIR`
 3. the current working directory, if it is named `example_inputs`
-4. the default, `~/openCSMP/examples`, or what was set at configure time with
+4. the default, `~/CSMP-pp/examples`, or what was set at configure time with
    `-DCSMP_EXAMPLES_WORKSPACE=<dir>` (this is also where `setup_examples` copies
    the inputs)
 
 **In an IDE.** Add `--workspace <dir>` to the program arguments of the
-`openCSMP-examples` target, or set its working directory to
+`CSMP-examples` target, or set its working directory to
 `<workspace>/example_inputs`.
 
 ## The groups of examples
@@ -88,7 +88,7 @@ The groups below follow the order in which the examples are registered in
 
 | Menu group | What you learn |
 |------------|----------------|
-| CSMP for beginners | C++ as used in openCSMP, building a model, physical variables, a steady-state heat conduction, pressure diffusion, mesh convergence. Start here, in the listed order. |
+| CSMP for beginners | C++ as used in CSMP++, building a model, physical variables, a steady-state heat conduction, pressure diffusion, mesh convergence. Start here, in the listed order. |
 | C++ examples | Language techniques the code relies on: the curiously recurring template pattern, policy-based design, test-driven development |
 | Applied math / numerical methods | Dense matrices, error metrics, linear solvers (including PETSc), time-stepping approaches |
 | Software interfaces | Reading and converting models: ANSYS, Triangle, Eclipse, Rhino, SKUA and others. `Interfaces_Example` belongs here. |
