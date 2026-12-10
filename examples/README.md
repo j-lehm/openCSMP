@@ -28,14 +28,14 @@ cmake --build build --target setup_examples   # once: creates the workspace
 Then run the examples from the workspace:
 
 ```bash
-cd ~/openCSMP/examples
-./openCSMP-examples                           # shows the menu of examples
+cd ~/CSMP-pp/examples
+./CSMP-examples                           # shows the menu of examples
 ```
 
-`./openCSMP-examples` is a launcher that `setup_examples` writes into the workspace (on
-Windows `openCSMP-examples.cmd`). It starts the examples program of your build and tells
+`./CSMP-examples` is a launcher that `setup_examples` writes into the workspace (on
+Windows `CSMP-examples.cmd`). It starts the examples program of your build and tells
 it to use this workspace, so it works from any directory. From the repository, you can
-also run `build/openCSMP-examples`, which uses the configured workspace (see below).
+also run `build/CSMP-examples`, which uses the configured workspace (see below).
 
 **First run `Interfaces_Example`** (in the group of software interfaces). It converts
 selected input files into the CSMP++ native format, which most other examples
@@ -51,7 +51,7 @@ and survive when the build directory is deleted.
 
 ```
 ~/CSMP-pp/examples/
-├── CSMP-examples                the launcher (Windows: openCSMP-examples.cmd)
+├── CSMP-examples                the launcher (Windows: CSMP-examples.cmd)
 ├── example_inputs/                  a copy of examples/example_inputs/
 │   ├── input_meshes/                meshes for the CSMP++ interfaces
 │   ├── variables_and_configuration_files/
@@ -136,7 +136,7 @@ Put input files for your example into the workspace. Add them to
 | Symptom | Cause and remedy |
 |---------|------------------|
 | "no example inputs found in the examples workspace" | The workspace does not exist yet. Run `cmake --build build --target setup_examples`, or give the right directory with `--workspace`. |
-| "openCSMP-examples was not found at ..." (from the launcher) | openCSMP has not been built yet, or the build directory was moved or deleted. Build openCSMP, then run `cmake --build build --target setup_examples` again to update the launcher. |
+| "CSMP-examples was not found at ..." (from the launcher) | CSMP++ has not been built yet, or the build directory was moved or deleted. Build CSMP++, then run `cmake --build build --target setup_examples` again to update the launcher. |
 | An example cannot find a `.vset` or other model file | `Interfaces_Example` has not been run yet in this workspace. |
 | "'input_meshes/' directory is missing" | The program was started with a working directory that is not an `example_inputs/` directory. Use `--workspace`, or correct the working directory in your IDE. |
 | Results of an earlier run are gone | Each run of an example re-creates its output directory. Copy results you want to keep elsewhere. |

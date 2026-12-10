@@ -105,8 +105,8 @@ installation of the prerequisites in step 2.
    cd ~/CSMP-pp/examples
    ./CSMP-examples
    ```
-   (or `build/openCSMP-examples` from the repository; on Windows the launcher is
-   `openCSMP-examples.cmd`)
+   (or `build/CSMP-examples` from the repository; on Windows the launcher is
+   `CSMP-examples.cmd`)
    The program reports where it reads inputs and writes results, and then shows a
    menu of examples:
 
@@ -158,7 +158,7 @@ do when something does not work is in [`examples/README.md`](examples/README.md)
 
 ```
 ~/CSMP-pp/examples/                 the workspace (default location)
-├── CSMP-examples                launcher written by 'setup_examples' (Windows: openCSMP-examples.cmd)
+├── CSMP-examples                launcher written by 'setup_examples' (Windows: CSMP-examples.cmd)
 ├── example_inputs/                  copied from examples/example_inputs/ by 'setup_examples'
 │   ├── input_meshes/                mesh files that can be read by the CSMP++ interfaces
 │   ├── variables_and_configuration_files/
@@ -195,7 +195,7 @@ cmake --build build --target setup_examples
 ~/csmp/sandbox/CSMP-examples
 ```
 
-The launcher `<workspace>/openCSMP-examples` passes `--workspace <workspace>` to the
+The launcher `<workspace>/CSMP-examples` passes `--workspace <workspace>` to the
 examples program of the build directory that wrote it, so it can be started from any
 directory. `setup_examples` re-writes it every time; run it again after moving or
 re-creating the build directory.

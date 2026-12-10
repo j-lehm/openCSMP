@@ -1093,8 +1093,8 @@ list(APPEND CSMP_CONSUMER_INCLUDE_DIRS ${CSMP_EIGEN_INCLUDE_DIR})
 #
 #   Create / update it with (never overwrites files that already exist there):
 #     cmake --build <build dir> --target setup_examples
-#   This also writes the launcher <workspace>/openCSMP-examples (openCSMP-examples.cmd on
-#   Windows), which starts the openCSMP-examples of this build in the workspace.
+#   This also writes the launcher <workspace>/CSMP-examples (CSMP-examples.cmd on
+#   Windows), which starts the CSMP-examples of this build in the workspace.
 #
 #   Default location: ~/CSMP/examples; change with -DCSMP_EXAMPLES_WORKSPACE=/some/dir
 #   At run time the executable uses, in this order: the option --workspace <dir>, the
@@ -1114,10 +1114,10 @@ unset(_csmp_home)
 message(STATUS "Examples workspace: ${CSMP_EXAMPLES_WORKSPACE}")
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/examples/example_inputs")
-    # the workspace gets a launcher that starts this build's openCSMP-examples in it
+    # the workspace gets a launcher that starts this build's CSMP-examples in it
     set(_csmp_examples_executable "")
     if(BUILD_EXAMPLES)
-        set(_csmp_examples_executable "-DCSMP_EXAMPLES_EXECUTABLE=$<TARGET_FILE:openCSMP-examples>")
+        set(_csmp_examples_executable "-DCSMP_EXAMPLES_EXECUTABLE=$<TARGET_FILE:CSMP-examples>")
     endif()
     add_custom_target(setup_examples
             COMMAND ${CMAKE_COMMAND}
@@ -1249,7 +1249,7 @@ target_include_directories(CSMP-tests PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration"
 )
 
-target_link_libraries(openCSMP-tests PRIVATE openCSMP)
+target_link_libraries(CSMP-tests PRIVATE CSMP)
 # lets tests find large inputs in the source tree instead of duplicating them in tests/dataset (e.g. NPD5.grdecl)
 target_compile_definitions(CSMP-tests PRIVATE CSMP_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
 
