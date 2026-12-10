@@ -92,14 +92,21 @@ installation of the prerequisites in step 2.
    ```bash
    cmake --build build --target setup_examples
    ```
+
    This copies the example inputs to `~/CSMP-pp/examples/example_inputs/` and
-   prints the location. Files that already exist there are never overwritten. See
+   prints the location. Files that already exist there are never overwritten. It
+   also writes the launcher `~/CSMP-pp/examples/CSMP-examples`, which starts
+   the examples program of your build in this workspace. See
+
    [Running the Examples](#running-the-examples) to use a different directory.
 
 6. **Explore CSMP++ via the examples:**
    ```bash
-   build/CSMP-examples
+   cd ~/CSMP-pp/examples
+   ./CSMP-examples
    ```
+   (or `build/openCSMP-examples` from the repository; on Windows the launcher is
+   `openCSMP-examples.cmd`)
    The program reports where it reads inputs and writes results, and then shows a
    menu of examples:
 
@@ -150,7 +157,8 @@ do when something does not work is in [`examples/README.md`](examples/README.md)
 ### The examples workspace
 
 ```
-~/CSMP-pp/examples/                  the workspace (default location)
+~/CSMP-pp/examples/                 the workspace (default location)
+├── CSMP-examples                launcher written by 'setup_examples' (Windows: openCSMP-examples.cmd)
 ├── example_inputs/                  copied from examples/example_inputs/ by 'setup_examples'
 │   ├── input_meshes/                mesh files that can be read by the CSMP++ interfaces
 │   ├── variables_and_configuration_files/
@@ -184,8 +192,13 @@ keep everything in `~/csmp/sandbox`:
 ```bash
 cmake -S . -B build -DCSMP_EXAMPLES_WORKSPACE=~/csmp/sandbox
 cmake --build build --target setup_examples
-build/CSMP-examples
+~/csmp/sandbox/CSMP-examples
 ```
+
+The launcher `<workspace>/openCSMP-examples` passes `--workspace <workspace>` to the
+examples program of the build directory that wrote it, so it can be started from any
+directory. `setup_examples` re-writes it every time; run it again after moving or
+re-creating the build directory.
 
 The workspace must be located outside of the repository; `setup_examples` refuses
 a directory inside of it.
@@ -545,6 +558,13 @@ cmake --build build --target doc      # or: cd build && make doc
 - The settings are in `doc/Doxyfile`. All its paths are relative to the
   repository root, so you can also run `doxygen doc/Doxyfile` from there. Please
   keep machine-specific paths out of that file.
+- The structure of the documentation is defined in `doc/doxygen/`: the guides,
+  and the descriptions of the sections Library, Examples and Tests, are Markdown
+  files there. A new source directory, example or test appears in its section
+  automatically: the sections follow the directories of `source/`, the menu in
+  `examples/source/ExamplesMain.cpp` and the sections of
+  `tests/unit_CTests_main.cpp`. This needs Python 3 (`make doc` runs
+  `doc/doxygen/doxygen_filter.py` and `doc/doxygen/hoist_navtree.py`).
 
 ### More on the Complex Systems Modelling Platform
 
