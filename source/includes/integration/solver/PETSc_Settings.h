@@ -4,7 +4,6 @@
 
 //
 //  PETSc_Settings.h
-//  open-csmp-2024
 //
 
 #ifndef CSMP_PETSC_SETTINGS_H

@@ -4,7 +4,6 @@
 
 //
 //  PETSc_Solver.cpp
-//  open-csmp-2024
 //
 
 #include "PETSc_Solver.h"
