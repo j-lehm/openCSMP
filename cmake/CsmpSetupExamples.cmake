@@ -9,15 +9,15 @@
 # or directly
 #     cmake -DCSMP_EXAMPLE_INPUTS=<repository>/examples/example_inputs
 #           -DCSMP_EXAMPLES_WORKSPACE=<workspace> [-DCSMP_REPOSITORY=<repository>]
-#           [-DCSMP_EXAMPLES_EXECUTABLE=<path of openCSMP-examples>]
+#           [-DCSMP_EXAMPLES_EXECUTABLE=<path of CSMP-examples>]
 #           -P cmake/CsmpSetupExamples.cmake
 #
 # Copies the example inputs to <workspace>/example_inputs. Files that already exist there
 # are left untouched, so that inputs edited by the user and models created with the
 # Interfaces example survive a repeated setup.
 #
-# With CSMP_EXAMPLES_EXECUTABLE, it also writes the launcher <workspace>/openCSMP-examples
-# (openCSMP-examples.cmd on Windows), which runs that executable with --workspace <workspace>.
+# With CSMP_EXAMPLES_EXECUTABLE, it also writes the launcher <workspace>/CSMP-examples
+# (CSMP-examples.cmd on Windows), which runs that executable with --workspace <workspace>.
 # The launcher is re-written by every setup, so that it follows the build directory.
 
 if(NOT CSMP_EXAMPLE_INPUTS OR NOT CSMP_EXAMPLES_WORKSPACE)
@@ -68,34 +68,34 @@ foreach(_file IN LISTS _files)
     endif()
 endforeach()
 
-# the launcher: runs the openCSMP-examples of this build in this workspace, from any directory
+# the launcher: runs the CSMP-examples of this build in this workspace, from any directory
 set(_launcher "")
 if(CSMP_EXAMPLES_EXECUTABLE)
     get_filename_component(_executable "${CSMP_EXAMPLES_EXECUTABLE}" ABSOLUTE)
     if(CMAKE_HOST_WIN32)
-        set(_launcher "${_workspace}/openCSMP-examples.cmd")
+        set(_launcher "${_workspace}/CSMP-examples.cmd")
         file(TO_NATIVE_PATH "${_executable}" _native_executable)
         file(TO_NATIVE_PATH "${_workspace}"  _native_workspace)
         file(WRITE "${_launcher}"
              "@echo off\r\n"
-             "rem Runs the openCSMP examples in this workspace. Written by the setup_examples\r\n"
-             "rem target of openCSMP, which re-writes it every time: do not edit.\r\n"
+             "rem Runs the CSMP++ examples in this workspace. Written by the setup_examples\r\n"
+             "rem target of CSMP++, which re-writes it every time: do not edit.\r\n"
              "if not exist \"${_native_executable}\" (\r\n"
-             "  echo openCSMP-examples was not found at ${_native_executable} 1>&2\r\n"
-             "  echo Build openCSMP first, then run this launcher again. 1>&2\r\n"
+             "  echo CSMP-examples was not found at ${_native_executable} 1>&2\r\n"
+             "  echo Build CSMP++ first, then run this launcher again. 1>&2\r\n"
              "  exit /b 1\r\n"
              ")\r\n"
              "\"${_native_executable}\" --workspace \"${_native_workspace}\" %*\r\n")
     else()
-        set(_launcher "${_workspace}/openCSMP-examples")
+        set(_launcher "${_workspace}/CSMP-examples")
         file(WRITE "${_launcher}"
              "#!/bin/sh\n"
-             "# Runs the openCSMP examples in this workspace. Written by the setup_examples\n"
-             "# target of openCSMP, which re-writes it every time: do not edit.\n"
+             "# Runs the CSMP++ examples in this workspace. Written by the setup_examples\n"
+             "# target of CSMP++, which re-writes it every time: do not edit.\n"
              "executable='${_executable}'\n"
              "if [ ! -x \"$executable\" ]; then\n"
-             "    echo \"openCSMP-examples was not found at $executable\" >&2\n"
-             "    echo \"Build openCSMP first (cmake --build <build dir>), then run this launcher again.\" >&2\n"
+             "    echo \"CSMP-examples was not found at $executable\" >&2\n"
+             "    echo \"Build CSMP++ first (cmake --build <build dir>), then run this launcher again.\" >&2\n"
              "    exit 1\n"
              "fi\n"
              "exec \"$executable\" --workspace '${_workspace}' \"$@\"\n")
